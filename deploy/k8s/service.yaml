@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: falsifysql-service
+spec:
+  type: ClusterIP
+  selector:
+    app: falsifysql
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8787
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: falsifysql-config
+data:
+  FALSIFYSQL_TENANT: "acme_corp"
+  FALSIFYSQL_BILLING_TIER: "team"
+  FALSIFYSQL_CONFORMAL_ALPHA: "0.05"

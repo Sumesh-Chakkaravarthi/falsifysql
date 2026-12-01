@@ -1,0 +1,24 @@
+name: FalsifySQL CI & SilentSQL-Bench Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-and-bench:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FalsifySQL
+        run: pip install -e .
+      - name: Run Unit & Integration Tests
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
+      - name: Run SilentSQL-Bench Adversarial Gate (260 Tasks)
+        run: PYTHONPATH=src python benchmarks/run_benchmarks.py --assert-btr-min 0.95
+      - name: Validate RLVR GRPO Dry-Run Corpus & Rewards
+        run: PYTHONPATH=src python -m falsifysql.cli train-grpo --dry-run

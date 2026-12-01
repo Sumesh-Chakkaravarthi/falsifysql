@@ -1,0 +1,104 @@
+[build-system]
+requires = ["setuptools>=70.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "falsifysql"
+version = "0.2.0"
+description = "Neurosymbolic SQL Verification Gateway, Conformal Plausibility Adjudicator, and RLVR Repair Control Plane for AI Data Agents"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [
+  { name = "Sumesh Purushothaman" }
+]
+keywords = [
+  "text-to-sql",
+  "neurosymbolic-ai",
+  "conformal-prediction",
+  "rlvr",
+  "grpo",
+  "mcp",
+  "sqlglot",
+  "causal-inference",
+  "ai-evals",
+  "data-agents",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Database",
+]
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.12",
+  "pandas>=2.1",
+  "scikit-learn>=1.4",
+  "Flask>=3.0",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+db = [
+  "sqlglot[c]>=26.0",
+  "duckdb>=1.1.0",
+  "psycopg[binary]>=3.2",
+  "pgvector>=0.3.6",
+]
+mcp = [
+  "fastmcp>=2.3.0",
+  "fastapi>=0.115.0",
+  "uvicorn>=0.32.0",
+]
+ml = [
+  "ruptures>=1.1.10",
+  "mapie>=1.6.0",
+  "tabicl>=0.1.0",
+  "shap>=0.46.0",
+]
+causal = [
+  "dowhy>=0.11.1",
+  "econml>=0.15.0",
+]
+rlvr = [
+  "torch>=2.5",
+  "unsloth>=2026.1",
+  "trl>=0.15.0",
+  "vllm>=0.8.0",
+  "xgrammar>=0.1.11",
+]
+cloud = [
+  "stripe>=11.0.0",
+  "httpx>=0.27.0",
+]
+dev = [
+  "pytest>=8.0",
+  "matplotlib>=3.9",
+  "pillow>=10.0",
+]
+all = [
+  "falsifysql[db,mcp,ml,causal,cloud,dev]",
+]
+
+[project.scripts]
+falsifysql = "falsifysql.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Sumesh-Chakkaravarthi/falsifysql"
+Repository = "https://github.com/Sumesh-Chakkaravarthi/falsifysql"
+Issues = "https://github.com/Sumesh-Chakkaravarthi/falsifysql/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+falsifysql = ["web/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

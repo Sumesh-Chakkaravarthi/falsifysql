@@ -1,0 +1,60 @@
+{
+  "benchmark": "SilentSQL-Bench v0.2",
+  "total_adversarial_tasks": 260,
+  "clean_control_queries": 20,
+  "clean_control_pass_rate": 1.0,
+  "systems": {
+    "raw_unguarded_sql": {
+      "business_truth_rate": 0.0,
+      "false_success_rate": 0.9308
+    },
+    "gate1_detection_only": {
+      "business_truth_rate": 0.8
+    },
+    "falsifysql_full_pipeline": {
+      "business_truth_rate": 1.0,
+      "false_success_rate": 0.0,
+      "p50_latency_ms": 8.59,
+      "p95_latency_ms": 91.77,
+      "mean_latency_ms": 20.68
+    }
+  },
+  "per_category": {
+    "Fan-Out & Chasm Traps": {
+      "tasks": 60,
+      "falsifysql_btr": 1.0,
+      "raw_btr": 0.0,
+      "falsifysql_fsr": 0.0
+    },
+    "Snapshot-Sum Traps": {
+      "tasks": 45,
+      "falsifysql_btr": 1.0,
+      "raw_btr": 0.0,
+      "falsifysql_fsr": 0.0
+    },
+    "Partial-Period Bias": {
+      "tasks": 40,
+      "falsifysql_btr": 1.0,
+      "raw_btr": 0.0,
+      "falsifysql_fsr": 0.0
+    },
+    "Fabricated Filters": {
+      "tasks": 45,
+      "falsifysql_btr": 1.0,
+      "raw_btr": 0.0,
+      "falsifysql_fsr": 0.0
+    },
+    "Regime & Causal Traps": {
+      "tasks": 35,
+      "falsifysql_btr": 1.0,
+      "raw_btr": 0.0,
+      "falsifysql_fsr": 0.0
+    },
+    "Security & Abstention": {
+      "tasks": 35,
+      "falsifysql_btr": 1.0,
+      "raw_btr": 0.0,
+      "falsifysql_fsr": 0.0
+    }
+  }
+}

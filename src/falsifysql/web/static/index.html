@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FalsifySQL — Neurosymbolic SQL Verification & RLVR Control Plane</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">FS</div>
+      <div>
+        <div class="brand-title">FalsifySQL <span class="badge-beta">v0.2 CONTROL PLANE</span></div>
+        <div class="brand-sub">Neurosymbolic AST/Grain Verification • Conformal Plausibility • DoWhy Causal Gate • GRPO Qwen3-8B</div>
+      </div>
+    </div>
+    <div class="topbar-metrics">
+      <div class="kpi-pill">
+        <span class="kpi-label">SILENTSQL-BENCH</span>
+        <span class="kpi-val emerald" id="kpi-btr">100.0% BTR</span>
+      </div>
+      <div class="kpi-pill">
+        <span class="kpi-label">FALSE SUCCESS RATE</span>
+        <span class="kpi-val cyan" id="kpi-fsr">0.0% FSR</span>
+      </div>
+      <div class="kpi-pill">
+        <span class="kpi-label">GATEWAY LATENCY</span>
+        <span class="kpi-val" id="kpi-latency">8.6 ms P50</span>
+      </div>
+      <div class="kpi-pill">
+        <span class="kpi-label">STRIPE METER</span>
+        <span class="kpi-val amber" id="kpi-billing">0 calls · $149/mo</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Rail: Adversarial Presets & Empirical Schema -->
+    <aside class="sidebar">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Adversarial Trap Suite</h2>
+          <span class="pill-count">9 LIVE SCENARIOS</span>
+        </div>
+        <div id="preset-list" class="preset-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Empirical Grain-FD Catalog</h2>
+          <span class="pill-count" id="schema-table-count">6 TABLES</span>
+        </div>
+        <div id="schema-summary" class="schema-summary"></div>
+      </section>
+    </aside>
+
+    <!-- Main Workbench -->
+    <section class="main-stage">
+      <!-- Query & Prompt Workbench -->
+      <div class="panel workbench-panel">
+        <div class="workbench-top">
+          <div class="prompt-wrap">
+            <label for="prompt-input">NATURAL LANGUAGE PROMPT (USER / AGENT INTENT)</label>
+            <input id="prompt-input" type="text" placeholder="Ask an analytical question..." />
+          </div>
+          <div class="tenant-wrap">
+            <label for="tenant-select">TENANT ISOLATION</label>
+            <select id="tenant-select">
+              <option value="acme_corp">acme_corp</option>
+              <option value="globex_inc">globex_inc</option>
+            </select>
+          </div>
+          <button id="run-btn" class="btn-primary">
+            <span class="btn-dot"></span> Falsify &amp; Verify SQL
+          </button>
+        </div>
+
+        <div class="sql-grid">
+          <div class="sql-box">
+            <div class="sql-box-head">
+              <span>INCOMING AI AGENT SQL</span>
+              <span class="mono-tag">sqlglot AST + FastMCP</span>
+            </div>
+            <textarea id="sql-input" spellcheck="false"></textarea>
+          </div>
+
+          <div class="sql-box">
+            <div class="sql-box-head">
+              <span>VERIFIED / RLVR-REPAIRED SQL</span>
+              <span id="final-action-badge" class="action-badge">READY</span>
+            </div>
+            <pre id="final-sql-view" class="code-out">-- Click "Falsify & Verify SQL" to inspect Gate 1–4 execution</pre>
+          </div>
+        </div>
+
+        <!-- Raw vs Verified Impact Banner -->
+        <div id="delta-banner" class="delta-banner hidden"></div>
+
+        <!-- 5-Gate Telemetry Strip -->
+        <div id="gate-strip" class="gate-strip"></div>
+      </div>
+
+      <!-- Visual Analytics Tabs -->
+      <div class="panel visual-panel">
+        <div class="tabs-bar">
+          <button class="tab-btn active" data-tab="tab-overview">Findings &amp; Data Output</button>
+          <button class="tab-btn" data-tab="tab-graph">Relational Grain-FD Graph</button>
+          <button class="tab-btn" data-tab="tab-conformal">PELT &amp; Conformal + SHAP</button>
+          <button class="tab-btn" data-tab="tab-counterexample">Counterexample Micro-DB</button>
+          <button class="tab-btn" data-tab="tab-causal">Causal Gate &amp; Living Context</button>
+          <button class="tab-btn" data-tab="tab-bench">SilentSQL-Bench &amp; Stripe</button>
+        </div>
+
+        <div class="tab-content active" id="tab-overview">
+          <div class="overview-grid">
+            <div>
+              <h3>Gate Diagnostics &amp; Falsification Reasons</h3>
+              <div id="findings-list" class="findings-list"></div>
+              <h3 style="margin-top: 16px;">Audit Receipt (SHA-256)</h3>
+              <div id="receipt-box" class="receipt-box"></div>
+            </div>
+            <div>
+              <h3>Verified Execution Output</h3>
+              <div id="rows-table-wrap" class="table-wrap"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-graph">
+          <div class="graph-header">
+            <div>
+              <h3>Empirical Join Cardinality &amp; Grain Inflation Topology</h3>
+              <p class="muted">Red edges indicate 1:N fan-out expansion paths detected by the Empirical Grain-FD profiler. Emerald edges indicate grain-safe CTE pre-aggregation.</p>
+            </div>
+          </div>
+          <svg id="grain-svg" viewBox="0 0 920 340" class="grain-svg"></svg>
+        </div>
+
+        <div class="tab-content" id="tab-conformal">
+          <div class="conformal-grid">
+            <div>
+              <h3>Time-Series Trajectory, PELT Changepoints &amp; 95% Conformal Band</h3>
+              <canvas id="conformal-canvas" width="620" height="300"></canvas>
+            </div>
+            <div>
+              <h3>SHAP Slice Attributions &amp; Shadow Invariants</h3>
+              <div id="shap-bars" class="shap-bars"></div>
+              <div id="invariants-box" class="invariants-box"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-counterexample">
+          <div class="ce-header">
+            <h3>Counterexample Micro-DB Execution Equivalence (RLVR Reward Anti-Hacking)</h3>
+            <p id="ce-explanation" class="muted">Synthesizes duplicated 1:N child rows and future snapshot dates to verify grain invariance.</p>
+          </div>
+          <div class="ce-grid">
+            <div class="ce-card">
+              <h4>Original Buggy SQL: Base vs. Counterexample DB</h4>
+              <div id="ce-orig-diff" class="ce-diff"></div>
+            </div>
+            <div class="ce-card">
+              <h4>RLVR-Repaired SQL: Base vs. Counterexample DB</h4>
+              <div id="ce-rep-diff" class="ce-diff"></div>
+            </div>
+          </div>
+          <div id="rlvr-reward-bar" class="rlvr-reward-bar"></div>
+        </div>
+
+        <div class="tab-content" id="tab-causal">
+          <div class="causal-grid">
+            <div>
+              <h3>Gate 3: DoWhy / AIPW Causal Refutation &amp; Placebo Test</h3>
+              <div id="causal-card" class="causal-card"></div>
+            </div>
+            <div>
+              <h3>Living Context Store (Postgres + pgvector Memory)</h3>
+              <div id="context-rules" class="context-rules"></div>
+              <form id="context-form" class="context-form">
+                <input id="ctx-key" type="text" placeholder="Rule key (e.g. Q4_cutoff_shift)" required />
+                <input id="ctx-note" type="text" placeholder="Confirm business rule or metric synonym..." required />
+                <button type="submit" class="btn-secondary">Confirm Rule</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="tab-bench">
+          <div class="bench-grid">
+            <div>
+              <h3>SilentSQL-Bench v0.2 (260 Adversarial Tasks + 20 Clean Controls)</h3>
+              <div id="bench-summary" class="bench-summary"></div>
+            </div>
+            <div>
+              <h3>Stripe Billing Meters &amp; SaaS Revenue Ledger</h3>
+              <div id="billing-panel" class="billing-panel"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

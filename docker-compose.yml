@@ -1,0 +1,23 @@
+services:
+  falsifysql-gateway:
+    build: .
+    container_name: falsifysql-gateway
+    ports:
+      - "8787:8787"
+    environment:
+      - FALSIFYSQL_TENANT=acme_corp
+      - FALSIFYSQL_BILLING_TIER=team
+      - FALSIFYSQL_VLLM_ENDPOINT=${FALSIFYSQL_VLLM_ENDPOINT:-}
+      - STRIPE_API_KEY=${STRIPE_API_KEY:-}
+    restart: unless-stopped
+
+  pgvector-context:
+    image: pgvector/pgvector:pg16
+    container_name: falsifysql-pgvector
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: falsifysql
+      POSTGRES_PASSWORD: falsifysql_dev_password
+      POSTGRES_DB: falsifysql_context
+    ports:
+      - "5432:5432"
