@@ -36,6 +36,13 @@ class TestGatewayMCPBillingAndWeb(unittest.TestCase):
         list_resp = self.mcp.handle_jsonrpc({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
         tools = list_resp["result"]["tools"]
         self.assertEqual(len(tools), 4)
+        required_hints = ("readOnlyHint", "destructiveHint", "idempotentHint", "openWorldHint")
+        for tool in tools:
+            ann = tool.get("annotations")
+            self.assertIsInstance(ann, dict, f"{tool['name']} missing annotations")
+            for hint in required_hints:
+                self.assertIn(hint, ann, f"{tool['name']} missing {hint}")
+                self.assertIsInstance(ann[hint], bool, f"{tool['name']}.{hint} must be bool")
 
         call_resp = self.mcp.handle_jsonrpc(
             {
@@ -53,6 +60,63 @@ class TestGatewayMCPBillingAndWeb(unittest.TestCase):
         )
         self.assertFalse(call_resp["result"]["isError"])
         self.assertIn("REPAIRED", call_resp["result"]["content"][0]["text"])
+
+    def test_mcp_profile_warehouse_schema_tool(self) -> None:
+        resp = self.mcp.handle_jsonrpc(
+            {
+                "jsonrpc": "2.0",
+                "id": 3,
+                "method": "tools/call",
+                "params": {
+                    "name": "profile_warehouse_schema",
+                    "arguments": {"refresh": False},
+                },
+            }
+        )
+        self.assertFalse(resp["result"]["isError"])
+        text = resp["result"]["content"][0]["text"]
+        self.assertIn("orders", text)
+        self.assertIn("join_graph", text)
+
+    def test_mcp_confirm_living_context_rule_tool(self) -> None:
+        resp = self.mcp.handle_jsonrpc(
+            {
+                "jsonrpc": "2.0",
+                "id": 4,
+                "method": "tools/call",
+                "params": {
+                    "name": "confirm_living_context_rule",
+                    "arguments": {
+                        "kind": "synonym",
+                        "rule_key": "MQL",
+                        "note": "MQL maps to leads.is_qualified = 1",
+                        "metric_name": "qualified_leads",
+                        "effective_date": "2026-10-15",
+                    },
+                },
+            }
+        )
+        self.assertFalse(resp["result"]["isError"])
+        self.assertIn("MQL", resp["result"]["content"][0]["text"])
+
+    def test_mcp_audit_causal_claim_tool(self) -> None:
+        resp = self.mcp.handle_jsonrpc(
+            {
+                "jsonrpc": "2.0",
+                "id": 5,
+                "method": "tools/call",
+                "params": {
+                    "name": "audit_causal_claim",
+                    "arguments": {
+                        "prompt": "Did offering a discount cause lower churn in Q3?",
+                        "sql": "SELECT discount_offered, AVG(churned) FROM subscriptions GROUP BY discount_offered",
+                    },
+                },
+            }
+        )
+        self.assertFalse(resp["result"]["isError"])
+        text = resp["result"]["content"][0]["text"]
+        self.assertIn('"refuted": true', text)
 
     def test_pr_guard_catches_bad_sql_file(self) -> None:
         with tempfile.TemporaryDirectory() as td:

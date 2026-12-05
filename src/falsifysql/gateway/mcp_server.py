@@ -24,6 +24,13 @@ MCP_TOOLS = [
             "Intercept, verify, and execute an AI-generated SQL query through FalsifySQL's 4 neurosymbolic "
             "gates (AST Security, Grain-FD/Fan-Out, Snapshot/Period/Enum, PELT/Conformal/SHAP, DoWhy Causal Refutation, and RLVR Repair)."
         ),
+        "annotations": {
+            "title": "Verify and Execute SQL",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": False,
+            "openWorldHint": False,
+        },
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -37,6 +44,13 @@ MCP_TOOLS = [
     {
         "name": "profile_warehouse_schema",
         "description": "Inspect live tables, inferred candidate/composite keys, snapshot tables, and empirical 1:N join multiplicities.",
+        "annotations": {
+            "title": "Profile Warehouse Schema",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -47,6 +61,13 @@ MCP_TOOLS = [
     {
         "name": "confirm_living_context_rule",
         "description": "Persist an analyst-confirmed metric synonym, regime shift note, or join rule into the Living Context Store.",
+        "annotations": {
+            "title": "Confirm Living Context Rule",
+            "readOnlyHint": False,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -62,6 +83,13 @@ MCP_TOOLS = [
     {
         "name": "audit_causal_claim",
         "description": "Run DoWhy/AIPW backdoor estimation + placebo & unobserved confounder refutation before making causal claims.",
+        "annotations": {
+            "title": "Audit Causal Claim",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
         "inputSchema": {
             "type": "object",
             "properties": {
