@@ -6,6 +6,7 @@
 [![SilentSQL-Bench](https://img.shields.io/badge/SilentSQL--Bench-100%25%20BTR%20%7C%200%25%20FSR-38bdf8)](docs/BENCHMARK_REPORT.md)
 [![Latency](https://img.shields.io/badge/Gateway%20P50-8.59%20ms-a855f7)](docs/ARCHITECTURE.md)
 [![MCP](https://img.shields.io/badge/MCP-stdio%20%2B%20Streamable%20HTTP-f59e0b)](src/falsifysql/gateway/mcp_server.py)
+[![M8ven Score](https://m8ven.ai/badge/mcp/sumesh-chakkaravarthi-falsifysql-33wpfx?v=b938fb75a9f115c04f5e004766d2cb7c)](https://m8ven.ai/mcp/sumesh-chakkaravarthi-falsifysql-33wpfx?s=readme)
 
 **FalsifySQL** is an open-core **Neurosymbolic Verification Gateway, Conformal Plausibility Adjudicator, and Reinforcement Learning with Verifiable Rewards (RLVR) Self-Healing Control Plane** for AI data agents (Claude, Cursor, LangGraph, Snowflake Cortex, Databricks Genie).
 
